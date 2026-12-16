@@ -3,9 +3,9 @@
   "version": 1,
   "family": {
     "path": "/downloads/runes-complete.zip",
-    "bytes": 16711271,
-    "files": 1645,
-    "sha256": "ae35549654818c586e4e502b5d03557afafe945b48c811da1ed84df5999295b7"
+    "bytes": 26135637,
+    "files": 1654,
+    "sha256": "21de09f6b753967d79bba1343d023004ec907bfe95ee6a43a35de5536d00b703"
   },
   "identities": [
     {
@@ -154,45 +154,45 @@
       "packages": {
         "complete": {
           "path": "/downloads/lathe/lathe-complete.zip",
-          "bytes": 57146,
-          "files": 38,
-          "sha256": "87872bdb500cba487e4837791817ff9e21ff829718038852dee2641075a787ed"
+          "bytes": 9480914,
+          "files": 47,
+          "sha256": "0a37988f32b4daec6dc78cd921cef9fa661b3742f9a29f270028ca57d4e653d9"
         },
         "logo": {
           "path": "/downloads/lathe/lathe-logo.zip",
-          "bytes": 4114,
-          "files": 6,
-          "sha256": "fc196ed775111acf586b157749c0c44efd8c931342caddf177f45971e2984246"
+          "bytes": 618467,
+          "files": 8,
+          "sha256": "4dbc620475fd544b490a794c32938d3e62f68052172169c68b13130e91d8758a"
         },
         "social": {
           "path": "/downloads/lathe/lathe-social.zip",
-          "bytes": 17084,
-          "files": 3,
-          "sha256": "6d2df1e3ca092b82f73ec86c261f1bb44f885f9903803fe3c7449e7cb20663ab"
+          "bytes": 2656608,
+          "files": 6,
+          "sha256": "7e24c05de6f1ac42a1310a08aa4a2bb3f59ea21739bc24cdf9ec4750bdab2c4c"
         },
         "apple": {
           "path": "/downloads/lathe/lathe-apple.zip",
-          "bytes": 14374,
-          "files": 15,
-          "sha256": "f22c0d98b59659a803b6ff638ba81429c2be8daf266c81db73002717641da7e5"
+          "bytes": 2266611,
+          "files": 18,
+          "sha256": "a844554d99d5afa96acb7cfff5756b25f627da513016adf5046494f399bb1138"
         },
         "windows": {
           "path": "/downloads/lathe/lathe-windows.zip",
-          "bytes": 3717,
+          "bytes": 64808,
           "files": 6,
-          "sha256": "974433a9a9ea830889b54fa18d498e6cb972f219ecbab568d22bf41323454f84"
+          "sha256": "692bb4c268aa8729fd012ac74eda2ecbccd41af12052d1a27e9ef2f2e62a07b4"
         },
         "web": {
           "path": "/downloads/lathe/lathe-web.zip",
-          "bytes": 3634,
+          "bytes": 130445,
           "files": 7,
-          "sha256": "f4dda8b8cac5d9ac79d9cfba9f3987b0781c743a52a93b5fbde45f5cfc3745b2"
+          "sha256": "0673fb108f6c1c5b19abd5eb2c9b35576692d5ff4e333381648f0e962f9d6f31"
         },
         "presentation": {
           "path": "/downloads/lathe/lathe-presentation.zip",
-          "bytes": 14333,
-          "files": 1,
-          "sha256": "32205dba599bf8ebaf493b918359f20e43b862699e535a47f4f1afef461cc555"
+          "bytes": 3744085,
+          "files": 2,
+          "sha256": "0a6d830cb9394f3635c1e52292bfd584373f840ef6d4973ea54b2020f13d76db"
         }
       }
     },

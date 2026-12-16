@@ -18,30 +18,29 @@ Keep the product separate from the Runes checkout that supplies this skill.
 If no project or purpose is identifiable, ask one question about what needs a logo.
 Do not ask the owner to write a creative brief.
 
-Find the moment that makes this product worth using. What changes for a person?
-Translate that change into a physical event an artist can depict.
-For example, a remembered conversation can become the trail of something that already moved.
-Set a particular mood, one visual tension and the most obvious cliché to beat.
+Describe one change the person experiences and the visible trace it could leave.
+Start from this project's behavior, even when its name suggests an obvious object.
 Keep private project details out of image prompts.
 
 ## Explore and edit
 
-Use the host's image generator for visual discovery. Inspect the actual images.
-Use [art direction](references/art-direction.md) to plan a first study and challenge its strongest idea.
-If image generation is unavailable, disclose that limit. Never pass off a sheet of stock glyphs as art exploration.
+Before the first generation, read [art direction](references/art-direction.md).
+Develop independent ideas, inspect the linked finished examples at icon size and write the first study brief.
+The examples teach selection. Keep their subjects, materials and images out of the new brief.
+Everything needed for this step lives in Runes.
 
-Unless the brief calls for type, keep the mark free of names, initials and captions.
-Explore different underlying ideas before polishing materials. Changing colors does not count.
-Vary the composition, physical process, and artistic medium across studies.
-Pick for immediate attraction first. Then hide the surface effects and compare silhouettes.
-Reject generic category symbols, obvious lookalikes, and ideas that need the story to look interesting.
-If the strongest idea still feels familiar, change the metaphor or the way the shape forms.
-Use a reference image of the winner to refine its proportions, lighting and negative space in isolation.
+Use the host's image generator to make the studies. Inspect the actual images.
+If image generation is unavailable, disclose the limit. Never pass off stock glyphs as exploration.
+Keep names, initials and captions out unless requested.
+Challenge the most striking shape with a different physical process, composition and medium.
+Before refining, compare flat silhouettes at 16 and 32 pixels and name the feature that survives.
+If none passes, generate a new study. Only then use the winning image as a reference for refinement.
+Keep experiments and candidate pitches out of progress updates. Make the selection yourself.
 
-Treat feedback as evidence about exactly what the owner named.
-A critique of a detail does not approve the motif.
-If the craft passes but the taste fails, reopen art direction and retain the production lessons.
-Once the owner selects a mark, preserve it. Do not redesign it in a downstream project.
+Treat a suggested angle as a hypothesis. A detail correction approves only what the owner explicitly accepts.
+When asked to change direction, drop the rejected subject and start from a fresh brief without its reference image.
+When asked to simplify, remove parts until one gesture carries the idea. Recheck the silhouette.
+Once the owner selects a mark, preserve it in downstream projects.
 
 ## Deliver the identity
 
