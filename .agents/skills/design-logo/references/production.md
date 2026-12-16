@@ -26,7 +26,7 @@ Add sources where they improve the actual result.
 | File | Purpose |
 | --- | --- |
 | `micro.svg` | Redraw the same symbol for 16 and 32 pixels. Open the gaps or remove a secondary element. Use the same format as the master. |
-| `color.svg` | Draw a transparent vector edition with paths, groups or local gradients. Use an explicit square viewBox. |
+| `color.svg` | Draw a transparent vector edition that reads on paper, using paths, groups or local gradients. Use an explicit square viewBox. |
 | `art.png` | Use the image generator with the selected image as a reference. Request an isolated square transparent mark, including any holes. Inspect the edges on light and dark fields. |
 | `field.txt` | Set the background to a six-digit hex color with a leading #. The default is dark. |
 | `cover.png` | Create a wide, wordless scene with the same reference and silhouette for presentation and social use. |
@@ -50,6 +50,12 @@ Open the preview. Look at the actual pixels, then view the small sizes at 100%.
 Compare the large mark, reversed ink, square, circular crop, presentation, and the tiny symbol.
 Inspect the app on default, dark and tinted backgrounds when native previews are available.
 If tint erases highlights, use the contour layer in the Icon Composer document.
+Check the design in context before choosing a background.
+Start with transparent artwork on a light page. On a saturated slide, try the inverse silhouette beside light type.
+Give standalone icons their own field when the crop or system mask needs it.
+Use a single-color mark on paper when only a silhouette is available.
+Inspect the full layout with the surrounding text on both desktop and phone.
+When access to the actual page is unavailable, show a representative mockup and identify it as such.
 The preview shows a simulated circular crop. It cannot establish how a live profile renders.
 Use the owner's approved source files for corrections. Never patch the ZIP by hand.
 

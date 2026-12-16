@@ -49,6 +49,8 @@ export async function exportProject(project, publicDir, artifactDir, sources, ar
   await writeSvg(webDir, "favicon.svg", favicon);
   await writeSvg(webDir, "favicon-transparent.svg", sources["micro.svg"] ?? sources["mark.svg"]);
 
+  const art = artwork?.files["logo/art.png"];
+  if (art) await writeFile(join(publicDir, "art.png"), art);
   if (artwork) {
     for (const [path, buffer] of Object.entries(artwork.files)) {
       const file = join(artifactDir, path);
@@ -108,7 +110,7 @@ export async function exportProject(project, publicDir, artifactDir, sources, ar
     category: project.category,
     accent: project.accent,
     source: project.source,
-    field: artwork?.field,
-    files: { public: artwork ? [...Object.keys(sources), "app-icon.png", "avatar.png", "title-slide.png"] : Object.keys(sources), icns: "macos", windows: windowsSizes },
+    artwork: artwork ? { art: Boolean(art), color: artwork.hasColor } : undefined,
+    files: { public: artwork ? [...Object.keys(sources), ...(art ? ["art.png"] : []), "app-icon.png", "avatar.png", "title-slide.png"] : Object.keys(sources), icns: "macos", windows: windowsSizes },
   };
 }

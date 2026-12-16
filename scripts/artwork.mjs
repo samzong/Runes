@@ -89,7 +89,8 @@ export async function loadArtwork(dir) {
   const mark = (await readFile(join(dir, "mark.svg"), "utf8")).trim();
   const micro = (await read("micro.svg"))?.toString().trim() ?? mark;
   const inverse = recolor(mark, white);
-  const color = (await read("color.svg"))?.toString().trim() ?? (lightField ? mark : inverse);
+  const vector = (await read("color.svg"))?.toString().trim();
+  const color = vector ?? (lightField ? mark : inverse);
   const small = recolor(micro, lightField ? "#000000" : white);
   const art = await read("art.png");
   for (const [key, svg] of Object.entries({ mark, micro, color })) {
@@ -154,6 +155,6 @@ export async function loadArtwork(dir) {
   await visible(files["social/x.png"], "X avatar");
   if (art) files["logo/art.png"] = art;
   if (cover) files["presentation/cover.png"] = cover;
-  return { field, sources, square, files, slide: await wide(1920, 1080), og: await wide(1200, 630),
+  return { hasColor: Boolean(vector), sources, square, files, slide: await wide(1920, 1080), og: await wide(1200, 630),
     header: await placement("header.png", 1500, 500, () => wide(1500, 500)) };
 }

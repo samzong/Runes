@@ -58,7 +58,8 @@ for (const entity of entities) {
   const vectors = entity.artwork
     ? expectedSvg.concat(["micro.svg", "favicon.svg"]).sort()
     : expectedSvg;
-  const expected = entity.artwork ? [...vectors, "app-icon.png", "avatar.png", "title-slide.png"].sort() : vectors;
+  const art = entity.artwork && await readdir(join(root, "brand", "artwork", entity.slug));
+  const expected = entity.artwork ? [...vectors, ...(art.includes("art.png") ? ["art.png"] : []), "app-icon.png", "avatar.png", "title-slide.png"].sort() : vectors;
   const declared = manifestEntities.find(item => item.slug === entity.slug);
   assert(JSON.stringify(declared?.files.public.toSorted()) === JSON.stringify(expected), entity.slug + " manifest differs");
   assert(JSON.stringify(names) === JSON.stringify(expected), `${entity.slug} public SVG contract differs`);
@@ -71,6 +72,10 @@ for (const entity of entities) {
 
   if (entity.artwork) {
     const project = join(artifactsRoot, entity.slug);
+    if (art.includes("art.png")) {
+      const original = await readFile(join(project, "logo", "art.png"));
+      assert(original.equals(await readFile(join(directory, "art.png"))), entity.slug + " artwork differs from the transparent original");
+    }
     const app = await readFile(join(directory, "app-icon.png"));
     assert(app.equals(await readFile(join(project, "apple", "dock-icon-1024.png"))), entity.slug + " Dock preview differs from the download");
     await assertRaster(join(directory, "avatar.png"), 500, 500);

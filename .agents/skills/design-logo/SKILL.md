@@ -12,6 +12,7 @@ If the owner asks for options or a specific style, honor that request.
 ## Find the idea
 
 Read the available product description, one real workflow and any existing marks.
+Look at the pages where the mark will appear. Note their colors, type, spacing and scale.
 If only the intended use is known, start from it. Label any inferred workflow as a creative assumption.
 Keep the product separate from the Runes checkout that supplies this skill.
 If no project or purpose is identifiable, ask one question about what needs a logo.
@@ -47,6 +48,8 @@ Once the owner selects a mark, preserve it. Do not redesign it in a downstream p
 Follow [production](references/production.md) to draw the master and build a local pack with Runes.
 Compare the actual art, one-color silhouette and smallest icons side by side.
 Fix gaps, weight, crop and contrast at the source. Render the affected surfaces again.
+Review a whole page with the symbol in place. If the first thing you notice is its background,
+choose a transparent edition or change the placement. Check the page again at reading size.
 A successful export cannot decide whether the mark is beautiful or memorable.
 
 Show the finished art, the application proof and a link to the pack.

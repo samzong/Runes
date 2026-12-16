@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import data from "@/brand/runes.json";
 
 declare const __ASSET_COUNTS__: Record<string, number>;
-declare const __ARTWORK_FIELDS__: Record<string, string | undefined>;
+declare const __ARTWORK__: Record<string, { art: boolean; color: boolean } | undefined>;
 
 const identities = [data.master, ...data.projects];
 const categories = [
@@ -16,7 +16,14 @@ const categories = [
   ["dev", "Developer"],
   ["infra", "Infrastructure"],
 ] as const;
-const sizes = [16, 32, 64, 128] as const;
+const sizes = ["Fit", 16, 32, 64, 128] as const;
+
+function featuredMark(slug: string) {
+  const artwork = __ARTWORK__[slug];
+  if (artwork?.art) return "art.png";
+  return artwork && !artwork.color ? "mark.svg" : "mark-duotone.svg";
+}
+
 const downloadGroups = [
   ["logo", "Logo suite", "Mono · inverse · duotone · lockups"],
   ["social", "Social", "Avatar · Open Graph · X header"],
@@ -36,19 +43,31 @@ export default function App() {
     () => identities.filter((identity) => filter === "all" || identity.category === filter),
     [filter],
   );
-  const field = __ARTWORK_FIELDS__[selected.slug];
-  const artwork = Boolean(field);
+  const artwork = __ARTWORK__[selected.slug];
   const base = `/generated/${selected.slug}`;
   const variants = [
+    ["art.png", "Art"],
     ["mark.svg", "Mono", "micro.svg"],
     ["mark-duotone.svg", artwork ? "Color" : "Duotone"],
     ["badge.svg", "Field", "favicon.svg"],
-    ["app-icon.svg", "App", "favicon.svg"],
+    [artwork ? "app-icon.png" : "app-icon.svg", "App", "favicon.svg"],
     ["menubar.svg", "Menu bar"],
   ] as const;
+  const options = variants.filter(([file]) => {
+    if (file === "art.png") return artwork?.art;
+    if (file === "mark-duotone.svg" && artwork) return artwork.color;
+    return true;
+  });
   const [variant, setVariant] = useState<(typeof variants)[number][0]>("badge.svg");
-  const [, variantLabel, small] = variants.find(([value]) => value === variant) ?? variants[0];
-  const asset = `${base}/${artwork && size <= 32 && small ? small : variant}`;
+  const [file, variantLabel, small] = options.find(([value]) => value === variant) ?? options[0];
+  const asset = `${base}/${artwork && size !== "Fit" && size <= 32 && small ? small : file}`;
+  const format = asset.endsWith(".png") ? "PNG" : "SVG";
+  const pixels = size === "Fit" ? undefined : size;
+  function selectProject(slug: string) {
+    setSelectedSlug(slug);
+    setVariant(__ARTWORK__[slug] ? featuredMark(slug) : "badge.svg");
+    setSize(__ARTWORK__[slug] ? "Fit" : 64);
+  }
   const downloadPackage = (group: string) =>
     `/downloads/${selected.slug}/${selected.slug}-${group}.zip`;
 
@@ -83,12 +102,12 @@ export default function App() {
 
         <div className="specimen-panel">
           <div className="panel-label"><span>LIVE SPECIMEN</span><span>{selected.name}</span></div>
-          <div className={`specimen-stage variant-${variant.replace(".svg", "")}`} style={{ backgroundColor: variant === "mark-duotone.svg" ? field : undefined }}>
-            <img src={asset} alt={`${selected.name} ${variantLabel} preview`} width={size} height={size} />
+          <div className={`specimen-stage variant-${file.split(".")[0]}`} data-artwork={artwork ? "" : undefined}>
+            <img src={asset} alt={`${selected.name} ${variantLabel} preview`} className={pixels ? undefined : "fit"} width={pixels} height={pixels} />
           </div>
           <div className="control-group" aria-label="Logo variant">
-            {variants.map(([value, label]) => (
-              <Button key={value} variant={variant === value ? "default" : "outline"} size="lg" aria-pressed={variant === value} onClick={() => setVariant(value)}>
+            {options.map(([value, label]) => (
+              <Button key={value} variant={file === value ? "default" : "outline"} size="lg" aria-pressed={file === value} onClick={() => setVariant(value)}>
                 {label}
               </Button>
             ))}
@@ -98,12 +117,12 @@ export default function App() {
             <div className="control-group" aria-label="Preview size">
               {sizes.map((value) => (
                 <Button key={value} variant={size === value ? "default" : "ghost"} size="sm" aria-pressed={size === value} onClick={() => setSize(value)}>
-                  {value}px
+                  {value === "Fit" ? value : `${value}px`}
                 </Button>
               ))}
             </div>
             <a className="download-link" href={asset} download>
-              <ArrowDownToLine aria-hidden="true" /> SVG
+              <ArrowDownToLine aria-hidden="true" /> {format}
             </a>
           </div>
         </div>
@@ -145,10 +164,10 @@ export default function App() {
         </div>
         <div className="download-primary">
           <a className="download-action current" href={asset} download>
-            <span>CURRENT SVG</span>
+            <span>CURRENT {format}</span>
             <ArrowDownToLine aria-hidden="true" />
             <strong>{selected.name} / {variantLabel}</strong>
-            <small>Editable vector · transparent where applicable</small>
+            <small>{format === "PNG" ? file === "art.png" ? "Transparent artwork" : "1024 × 1024 app icon" : "Editable vector · transparent where applicable"}</small>
           </a>
           <a className="download-action complete" href={downloadPackage("complete")} download>
             <span>THIS RUNE</span>
@@ -199,9 +218,9 @@ export default function App() {
         </article>
         <div className="rune-grid">
           {filtered.map((identity, index) => (
-            <button className={`rune-card ${selected.slug === identity.slug ? "selected" : ""}`} key={identity.slug} type="button" onClick={() => setSelectedSlug(identity.slug)}>
+            <button className={`rune-card ${selected.slug === identity.slug ? "selected" : ""}`} key={identity.slug} type="button" data-artwork={__ARTWORK__[identity.slug] ? "" : undefined} onClick={() => selectProject(identity.slug)}>
               <span>{String(index + 1).padStart(2, "0")}</span>
-              <img src={`/generated/${identity.slug}/${"artwork" in identity ? "badge.svg" : "mark-duotone.svg"}`} alt={`${identity.name} Rune`} width={64} height={64} />
+              <img src={`/generated/${identity.slug}/${featuredMark(identity.slug)}`} alt={`${identity.name} Rune`} loading="lazy" width={64} height={64} />
               <div><strong>{identity.name}</strong><small>{identity.tagline}</small></div>
             </button>
           ))}

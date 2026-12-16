@@ -48,22 +48,24 @@ async function proof() {
     }
     layers.push({ input: await image.png().toBuffer(), left: x, top: y });
   }
-  const base = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850"><rect width="1200" height="850" fill="#0a0b11"/><rect x="720" width="480" height="405" fill="#f1f2f6"/><rect y="405" width="1200" height="265" fill="#828b9f"/></svg>');
+  const base = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850"><rect width="1200" height="850" fill="#f2f0e9"/><rect y="405" width="1200" height="265" fill="#c3d2e5"/><rect x="240" y="670" width="240" height="180" fill="#182331"/></svg>');
   await place("presentation/title-slide-1920x1080.png", 0, 0, 720, 405);
-  await place("logo/mark.svg", 830, 72, 260);
+  const hero = artwork.files["logo/art.png"] ? "logo/art.png" : artwork.hasColor ? "logo/mark-duotone.svg" : "logo/mark.svg";
+  await place(hero, 798, 40, 324);
   if (native) {
     for (const [i, mode] of ["Default", "Dark", "TintedDark"].entries()) {
-      await place(renderMac(mode), 68 + i * 218, 448, 180);
+      await place(renderMac(mode), 30 + i * 240, 448, 180);
     }
   } else {
-    await place("apple/app-icon-1024.png", 130, 426, 222);
-    await place("logo/mark-duotone.svg", 438, 448, 180);
+    await place("apple/app-icon-1024.png", 90, 448, 180);
+    await place("logo/badge.svg", 390, 448, 180);
   }
   await place("social/x.png", 750, 448, 180, 180, true);
-  await place("social/github.png", 968, 448, 180);
-  await place("logo/mark-inverse.svg", 95, 705, 110);
-  await place("logo/badge.svg", 332, 705, 110);
-  for (const [size, x] of [[128, 560], [64, 781], [32, 957], [16, 1096]]) {
+  await place("social/github.png", 990, 448, 180);
+  await place("logo/mark.svg", 65, 705, 110);
+  await place("logo/mark-inverse.svg", 305, 705, 110);
+  await place(artwork.hasColor ? "logo/mark-duotone.svg" : "logo/micro.svg", 545, 705, 110);
+  for (const [size, x] of [[128, 752], [64, 922], [32, 1034], [16, 1122]]) {
     const file = size <= 32 ? `web/favicon-${size}.png` : size === 128 ? "apple/Runes.iconset/icon_128x128.png" : "apple/Runes.iconset/icon_32x32@2x.png";
     await place(file, x, 760 - size / 2, size);
   }

@@ -39,7 +39,10 @@
       "category": "core",
       "accent": "blue",
       "source": "https://github.com/samzong/Recall",
-      "field": "#090a13",
+      "artwork": {
+        "art": true,
+        "color": true
+      },
       "files": {
         "public": [
           "mark.svg",
@@ -56,6 +59,7 @@
           "title-slide.svg",
           "og.svg",
           "x-header.svg",
+          "art.png",
           "app-icon.png",
           "avatar.png",
           "title-slide.png"

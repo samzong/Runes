@@ -5,7 +5,12 @@ Choose assets by the surface the product actually ships. The complete pack is a 
 ## Artwork entries
 
 For entries with `artwork: true`, preserve the wordless design and its own colors.
-Use `logo/mark.svg` on light fields and `logo/mark-inverse.svg` on dark fields.
+Match the surrounding page before choosing a file. A social avatar carries its own background.
+Keep that square out of document headers, navigation and slides.
+Use `logo/mark.svg` on light fields and `logo/mark-inverse.svg` on dark or saturated fields with white type.
+On a README, try the transparent material edition in both themes. Check the counter and outer edge against each page.
+If it disappears in one theme, use a theme-specific source where supported.
+Compare the whole page before and after placement. The mark should sit naturally alongside the type at actual size.
 Use `logo/micro.svg` or `web/favicon.svg` at small sizes.
 The file `logo/mark-duotone.svg` contains the color vector. The name preserves the existing download path.
 If the pack contains `logo/art.png`, use it for the transparent material edition.
