@@ -65,6 +65,7 @@ export default function App() {
   const pixels = size === "Fit" ? undefined : size;
   function selectProject(slug: string) {
     setSelectedSlug(slug);
+    if (!artwork && !__ARTWORK__[slug]) return;
     setVariant(__ARTWORK__[slug] ? featuredMark(slug) : "badge.svg");
     setSize(__ARTWORK__[slug] ? "Fit" : 64);
   }
