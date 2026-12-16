@@ -76,24 +76,36 @@
     },
     {
       "slug": "rx",
-      "name": "rx",
+      "name": "Rx",
       "category": "core",
       "accent": "blue",
-      "source": "https://github.com/samzong/Recall/tree/main/crates/rx",
+      "source": "https://github.com/samzong/Rx",
+      "artwork": {
+        "art": false,
+        "color": false,
+        "mark32": true
+      },
       "files": {
         "public": [
           "mark.svg",
           "mark-inverse.svg",
           "mark-duotone.svg",
+          "micro.svg",
+          "menubar.svg",
           "horizontal.svg",
           "stacked.svg",
           "badge.svg",
           "app-icon.svg",
           "social-avatar.svg",
-          "menubar.svg",
+          "favicon.svg",
+          "mark-32.svg",
+          "favicon-32.svg",
+          "title-slide.svg",
           "og.svg",
           "x-header.svg",
-          "title-slide.svg"
+          "app-icon.png",
+          "avatar.png",
+          "title-slide.png"
         ],
         "icns": "macos",
         "windows": [

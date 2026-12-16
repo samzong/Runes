@@ -3,9 +3,9 @@
   "version": 1,
   "family": {
     "path": "/downloads/runes-complete.zip",
-    "bytes": 26135637,
-    "files": 1654,
-    "sha256": "21de09f6b753967d79bba1343d023004ec907bfe95ee6a43a35de5536d00b703"
+    "bytes": 31799834,
+    "files": 1664,
+    "sha256": "e1dd4a1ca862a049814bbc4eb3b4973eb051489ea7cf7b3b98b1405d4578b6fd"
   },
   "identities": [
     {
@@ -107,45 +107,45 @@
       "packages": {
         "complete": {
           "path": "/downloads/rx/rx-complete.zip",
-          "bytes": 48995,
-          "files": 38,
-          "sha256": "9b12feaf760484c61acb2708f35fef2219a47dd2f2799bbfd4d1d430144455b4"
+          "bytes": 5712686,
+          "files": 48,
+          "sha256": "84bbe7643fb9f35ca365380bcb7ec537c246f0d730710064ed8907f5e07e5243"
         },
         "logo": {
           "path": "/downloads/rx/rx-logo.zip",
-          "bytes": 2837,
-          "files": 6,
-          "sha256": "b820d0951f156835d4d913859b3267ac6a75e80b8fc1cf93f443b92549ef52fe"
+          "bytes": 2347,
+          "files": 8,
+          "sha256": "35da1e9f06a9798b521c6820c3ce5102ecfc3f9fd5013d2af640debf35aab6d0"
         },
         "social": {
           "path": "/downloads/rx/rx-social.zip",
-          "bytes": 13419,
-          "files": 3,
-          "sha256": "de04693a1bc75ae06f34243cd299f438b86d3e828d91151572dd135f62e1665e"
+          "bytes": 1893258,
+          "files": 6,
+          "sha256": "bee55f06ebfc64ebbab6c8fa15084cd7715f27cb3ff005794853d5577edc77c5"
         },
         "apple": {
           "path": "/downloads/rx/rx-apple.zip",
-          "bytes": 13751,
-          "files": 15,
-          "sha256": "c811820bc9d311ae54bee0370face533ffc9ffb83d2aa13456466467ff870c84"
+          "bytes": 115750,
+          "files": 18,
+          "sha256": "162c570237b9303636d1abdebdb1f3b982ec232843162d3c8975649c8da67a49"
         },
         "windows": {
           "path": "/downloads/rx/rx-windows.zip",
-          "bytes": 4173,
+          "bytes": 14279,
           "files": 6,
-          "sha256": "2ff1f67f3c5a69f3d5e95c5551b87ecefb8c3401e0c13f769f9a745f96184843"
+          "sha256": "0b8415ac05e93ef9714e283a8b6157f5417cbe916c532dc4418529e36aa283a6"
         },
         "web": {
           "path": "/downloads/rx/rx-web.zip",
-          "bytes": 3769,
-          "files": 7,
-          "sha256": "ee52d50d4e96e9ea66371f2e2fffa24d98d233aeb631b4bf7ba9552a78ac864c"
+          "bytes": 18660,
+          "files": 8,
+          "sha256": "a85659b25d098a2e1b1ab03cfe5245d3f6146427cacdb24902fde49b76b750a2"
         },
         "presentation": {
           "path": "/downloads/rx/rx-presentation.zip",
-          "bytes": 11156,
-          "files": 1,
-          "sha256": "1b1f21107e5c742137264269d81c663edaea2ab5395067bf2e8a00ddee4e815b"
+          "bytes": 3668502,
+          "files": 2,
+          "sha256": "3d2bcf67d2dbf80ad427711a844a6eb8264a42e6db1b9503262da97e6ed09bd8"
         }
       }
     },

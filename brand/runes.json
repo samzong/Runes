@@ -49,31 +49,13 @@
     },
     {
       "slug": "rx",
-      "name": "rx",
+      "name": "Rx",
       "category": "core",
-      "source": "https://github.com/samzong/Recall/tree/main/crates/rx",
-      "tagline": "Route one provider into native agent harnesses.",
-      "rationale": "Two terminals share a central inversion, reading like an operator that does not exist yet still feels native.",
-      "grid": [
-        "1100011",
-        "0110110",
-        "0011100",
-        "0110110",
-        "0011100",
-        "0110110",
-        "1100011"
-      ],
+      "source": "https://github.com/samzong/Rx",
+      "tagline": "Launch coding assistants with one provider configuration.",
+      "rationale": "Two branches share one stem. You can switch coding assistants without changing your provider configuration.",
       "accent": "blue",
-      "signal": [
-        [
-          2,
-          2
-        ],
-        [
-          4,
-          2
-        ]
-      ]
+      "artwork": true
     },
     {
       "slug": "lathe",
