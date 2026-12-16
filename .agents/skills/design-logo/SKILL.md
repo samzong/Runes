@@ -33,12 +33,17 @@ Use the host's image generator to make the studies. Inspect the actual images.
 If image generation is unavailable, disclose the limit. Never pass off stock glyphs as exploration.
 Keep names, initials and captions out unless requested.
 Challenge the most striking shape with a different physical process, composition and medium.
-Before refining, compare flat silhouettes at 16 and 32 pixels and name the feature that survives.
+For each contender, name the feature that makes the drawing recognizable.
+Before refining, make sure that this feature survives in a flat silhouette at 16 and 32 pixels.
 If none passes, generate a new study. Only then use the winning image as a reference for refinement.
 Keep experiments and candidate pitches out of progress updates. Make the selection yourself.
 
 Treat a suggested angle as a hypothesis. A detail correction approves only what the owner explicitly accepts.
-When asked to change direction, drop the rejected subject and start from a fresh brief without its reference image.
+When the owner asks for a new direction, start a fresh brief.
+Drop the rejected subject and its reference image.
+Describe the old and new compositions without naming the objects, colors or materials.
+If the same description fits both, change how the shapes and empty spaces fit together.
+
 When asked to simplify, remove parts until one gesture carries the idea. Recheck the silhouette.
 Once the owner selects a mark, preserve it in downstream projects.
 

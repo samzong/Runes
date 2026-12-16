@@ -3,9 +3,12 @@
 ## Before the first image
 
 Start with a real moment of use. What can the person do afterward that they could not do before?
-Imagine several physical events that make that change visible. Hide the actor, the machine and the setting.
-What single shape gives away what just happened? If the owner requires a particular object, find the
-one feature that makes its outline unmistakable.
+If a familiar object belongs to that moment, include the object itself in the first study.
+Explore how its angle, proportions or construction give it a distinctive outline.
+If the owner requires a particular object, explore different ways to draw it.
+
+For ideas based on a trace, imagine several physical events that make the change visible.
+Hide the actor, the machine and the setting. What single shape gives away what just happened?
 
 Sketch the competing ideas in words before looking at the examples. Then open both sets of images below.
 Compare each artwork with its solid contour and render the small drawing at 16 and 32 pixels.
@@ -50,12 +53,18 @@ These examples illustrate decisions. Do not send earlier projects as image refer
 ## Choose before polishing
 
 Inspect the generated images without captions. Which one catches your eye first?
-Hide it and draw the feature you remember. Reject a generic category icon, an accidental lookalike
-or an illustration that needs its setting. A product story cannot rescue an ordinary shape.
+Hide it and draw the feature you remember. A familiar subject can have a memorable shape.
+For example, two thick ear pads at different heights give a pair of headphones a particular tilt.
+If you remember only the category, try a different pose or proportion.
+Set aside drawings that still look like stock icons in one color.
+Reject accidental lookalikes and illustrations that need their setting.
 
 Challenge the leader with a different explanation of the change. For example, if the subject is
 synchronization, a shared shadow in a woodcut can challenge two intersecting ripples seen from above.
-A new finish on the same object tests only the finish. Render the challenger and look again.
+A new finish on the same object tests only the finish.
+Two different subjects can repeat a composition. A shield and a disc can both frame a central cutout.
+If both ideas rely on that cutout, return to the action. How else can you show it?
+Render the challenger and look again.
 
 Draw rough solid versions of the contenders. Compare them side by side at actual size on light and dark
 fields. Reject any whose distinctive feature vanishes, whose parts merge into noise or whose strongest
