@@ -1,45 +1,64 @@
 # Art direction
 
-Start with the product's behavior. Translate it into multiple ways to see the same change.
-For a tool that brings back a past conversation, an afterimage, a palimpsest and a returning tide describe different events.
-For a tool that synchronizes music, try the instant two ripples lock together, the tension of woven strings or dancers sharing a shadow.
-Each project needs its own observation. Do not reuse these subjects as a house style.
+## Before the first image
 
-## Make the first study count
+Start with a real moment of use. What can the person do afterward that they could not do before?
+Imagine several physical events that make that change visible. Hide the actor, the machine and the setting.
+What single shape gives away what just happened? If the owner requires a particular object, find the
+one feature that makes its outline unmistakable.
 
-A useful first experiment is a small set of adjacent square fields. Give each field a precise image brief.
-Specify the subject, its action, the dominant mass, the empty space and an intentional point of imbalance.
-Choose a material and a way to light it, or commit to flat ink.
-Give each symbol room for a circular crop. Omit frames, UI, names and explanatory type.
-Inspect actual pixels before refining anything.
+Sketch the competing ideas in words before looking at the examples. Then open both sets of images below.
+Compare each artwork with its solid contour and render the small drawing at 16 and 32 pixels.
+Use a local SVG renderer. Leave existing exports and drafts untouched.
+Identify what survives when the light, material and scenery disappear. Apply that test to your own ideas.
 
-For a second experiment, challenge the best candidate with an opposing visual language.
-If the first study used objects under studio lights, try a stark graphic illusion or an expressive print.
-When the request involves many projects, compare their silhouettes together.
-Retire a repeated trick before it becomes the default answer.
+| Project | Artwork | One color | Small sizes | Scene |
+| --- | --- | --- | --- | --- |
+| Recall | [Art](../../../../brand/artwork/recall/art.png) | [Mark](../../../../brand/artwork/recall/mark.svg) | [Micro](../../../../brand/artwork/recall/micro.svg) | [Cover](../../../../brand/artwork/recall/cover.png) |
+| Lathe | [Art](../../../../brand/artwork/lathe/art.png) | [Mark](../../../../brand/artwork/lathe/mark.svg) | [Micro](../../../../brand/artwork/lathe/micro.svg) | [Cover](../../../../brand/artwork/lathe/cover.png) |
 
-Ask four questions about the rendered work.
+## Write the first study brief
 
-1. Which shape draws the eye before the caption appears?
-2. What can someone draw from memory after one look?
-3. Which cut, angle or interval makes this particular shape recognizable?
-4. When the material disappears, does the idea survive in black ink?
+Give the image generator a spatial problem it can draw. For each candidate, specify the action,
+the dominant mass, the empty space and the one surprising edge or interval. Direct the viewpoint,
+medium and light. Describe what to omit. Keep each square field isolated, wordless and readable
+inside a circular crop. Save scenery for a cover after the symbol works on its own.
 
-If an image only wins because of its lighting, rebuild its contour or choose another idea.
-If two candidates differ only in polish, discard one. Do the editing yourself.
+For example, a first study for retrieving a past conversation could ask for three adjacent fields.
 
-## A worked decision
+> Left, a single porcelain sphere split off center. Twist the halves apart just enough to expose a
+> brilliant slit. Hard side light on matte white. Center, show successive positions of a turning plane
+> as a fan of polished metal fins. Keep the pivot still and let the outer intervals widen.
+> Right, draw one ink loop that folds back to meet its own start. Leave a wedge of paper at the crossing.
+> Three independent symbols at equal scale. No lettering, frames, scenery or shadows on the ground.
 
-An early memory study used a split sphere, a sequence of metal fins and a folded loop.
-The sequence showed different instants at once. The fine gaps closed at avatar size.
-The next brief kept that motion but changed the construction.
+The fins made earlier instants visible together, but their gaps closed at small sizes. Keep the
+passage of time and change the construction. A second brief could ask for one eclipse moving diagonally,
+with a broad leading ring and three separate crescent afterimages. Glass gave the large mark its light.
+The small drawing drops one echo. The solid version preserves the direction even under a system tint.
 
-> Show one eclipse at successive instants on a rising diagonal. Let a broad ring lead.
-> Sweep three separate crescents behind it. Leave a dark gap between every pair.
-> Light the glass from within, from violet through cyan to pearl. Put one warm reflection inside the rim.
-> Leave the center open. No lettering, floor, particles or surrounding tile.
+Lathe turns several API formats into commands people can inspect. A whole lathe describes a workshop.
+Its first cut leaves a single shaving. A brief for that observation could read as follows.
 
-The one-color drawing kept the leading ring and the direction of travel.
-The small drawing removed one echo to preserve the gaps.
-A native tinted render lost the glass highlights, so the tint layer used a solid contour.
-This sequence illustrates how to choose what survives. Start the next project from a new idea.
+> See the first hot shaving straight on. Pull one continuous strip from a broad level foot into
+> a sharp tip sweeping up and right. Keep one triangular opening clear. Let the outside turn
+> swell on one side. A thin line of heat follows the crest. No machine, sparks, lettering or floor.
+
+The tip, opening and foot still read in ink. The grooves in the workpiece belong on the cover.
+These examples illustrate decisions. Do not send earlier projects as image references for a new one.
+
+## Choose before polishing
+
+Inspect the generated images without captions. Which one catches your eye first?
+Hide it and draw the feature you remember. Reject a generic category icon, an accidental lookalike
+or an illustration that needs its setting. A product story cannot rescue an ordinary shape.
+
+Challenge the leader with a different explanation of the change. For example, if the subject is
+synchronization, a shared shadow in a woodcut can challenge two intersecting ripples seen from above.
+A new finish on the same object tests only the finish. Render the challenger and look again.
+
+Draw rough solid versions of the contenders. Compare them side by side at actual size on light and dark
+fields. Reject any whose distinctive feature vanishes, whose parts merge into noise or whose strongest
+feature belongs to a previous project. If the small drawing needs simplification, preserve the gesture
+and open the gaps. If the idea still depends on color, a caption or an explanation, change the idea.
+Refine only the winner. Compare the result with the original silhouette before making applications.

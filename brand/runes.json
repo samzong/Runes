@@ -81,27 +81,9 @@
       "category": "core",
       "source": "https://github.com/lathe-cli/lathe",
       "tagline": "Turn API contracts into agent-ready CLIs.",
-      "rationale": "An orthogonal billet is reorganized in one deliberate cut, leaving a stable L-shaped machine frame.",
-      "grid": [
-        "1100111",
-        "1100100",
-        "1100100",
-        "1100000",
-        "1101100",
-        "1100011",
-        "1111111"
-      ],
-      "accent": "blue",
-      "signal": [
-        [
-          3,
-          4
-        ],
-        [
-          4,
-          4
-        ]
-      ]
+      "rationale": "A single metal shaving curls into a sharp point as it leaves the lathe. Lathe turns API specifications into commands that people and agents can inspect.",
+      "accent": "orange",
+      "artwork": true
     },
     {
       "slug": "kitup",
