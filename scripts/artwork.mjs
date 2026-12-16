@@ -154,6 +154,6 @@ export async function loadArtwork(dir) {
   await visible(files["social/x.png"], "X avatar");
   if (art) files["logo/art.png"] = art;
   if (cover) files["presentation/cover.png"] = cover;
-  return { sources, square, files, slide: await wide(1920, 1080), og: await wide(1200, 630),
+  return { field, sources, square, files, slide: await wide(1920, 1080), og: await wide(1200, 630),
     header: await placement("header.png", 1500, 500, () => wide(1500, 500)) };
 }

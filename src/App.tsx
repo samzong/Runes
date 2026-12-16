@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import data from "@/brand/runes.json";
 
 declare const __ASSET_COUNTS__: Record<string, number>;
+declare const __ARTWORK_FIELDS__: Record<string, string | undefined>;
 
 const identities = [data.master, ...data.projects];
 const categories = [
@@ -35,7 +36,8 @@ export default function App() {
     () => identities.filter((identity) => filter === "all" || identity.category === filter),
     [filter],
   );
-  const artwork = "artwork" in selected;
+  const field = __ARTWORK_FIELDS__[selected.slug];
+  const artwork = Boolean(field);
   const base = `/generated/${selected.slug}`;
   const variants = [
     ["mark.svg", "Mono", "micro.svg"],
@@ -81,7 +83,7 @@ export default function App() {
 
         <div className="specimen-panel">
           <div className="panel-label"><span>LIVE SPECIMEN</span><span>{selected.name}</span></div>
-          <div className={`specimen-stage variant-${variant.replace(".svg", "")}`}>
+          <div className={`specimen-stage variant-${variant.replace(".svg", "")}`} style={{ backgroundColor: variant === "mark-duotone.svg" ? field : undefined }}>
             <img src={asset} alt={`${selected.name} ${variantLabel} preview`} width={size} height={size} />
           </div>
           <div className="control-group" aria-label="Logo variant">
@@ -114,7 +116,7 @@ export default function App() {
         </article>
         <article className="surface dock-surface">
           <span>DOCK / IOS</span>
-          <div className="app-mask"><img src={`${base}/${artwork ? "avatar.png" : "app-icon.svg"}`} alt="" width={1024} height={1024} /></div>
+          <div className="app-mask"><img src={`${base}/${artwork ? "app-icon.png" : "app-icon.svg"}`} alt="" width={1024} height={1024} /></div>
         </article>
         <article className="surface menu-surface">
           <span>MACOS MENU BAR</span>
@@ -199,7 +201,7 @@ export default function App() {
           {filtered.map((identity, index) => (
             <button className={`rune-card ${selected.slug === identity.slug ? "selected" : ""}`} key={identity.slug} type="button" onClick={() => setSelectedSlug(identity.slug)}>
               <span>{String(index + 1).padStart(2, "0")}</span>
-              <img src={`/generated/${identity.slug}/mark-duotone.svg`} alt={`${identity.name} Rune`} width={64} height={64} />
+              <img src={`/generated/${identity.slug}/${"artwork" in identity ? "badge.svg" : "mark-duotone.svg"}`} alt={`${identity.name} Rune`} width={64} height={64} />
               <div><strong>{identity.name}</strong><small>{identity.tagline}</small></div>
             </button>
           ))}

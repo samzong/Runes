@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { IconIcns } from "@shockpkg/icon-encoder";
 import pngToIco from "png-to-ico";
@@ -55,6 +55,7 @@ export async function exportProject(project, publicDir, artifactDir, sources, ar
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, buffer);
     }
+    await copyFile(join(appleDir, "app-icon-1024.png"), join(publicDir, "app-icon.png"));
     await writeFile(join(publicDir, "avatar.png"), artwork.files["social/github.png"]);
     await writeFile(join(publicDir, "title-slide.png"), artwork.slide);
   }
@@ -107,6 +108,7 @@ export async function exportProject(project, publicDir, artifactDir, sources, ar
     category: project.category,
     accent: project.accent,
     source: project.source,
-    files: { public: artwork ? [...Object.keys(sources), "avatar.png", "title-slide.png"] : Object.keys(sources), icns: "macos", windows: windowsSizes },
+    field: artwork?.field,
+    files: { public: artwork ? [...Object.keys(sources), "app-icon.png", "avatar.png", "title-slide.png"] : Object.keys(sources), icns: "macos", windows: windowsSizes },
   };
 }
