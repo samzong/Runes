@@ -1,14 +1,20 @@
 # Brand system
 
-## The idea
+## Original artwork
 
-Runes is an authored alphabet for tools. Every project receives a distinct character, but every character visibly belongs to the same maker.
+For a new logo, start with [design-logo](../.agents/skills/design-logo/SKILL.md).
+The product determines the visual idea. The owner selects the design before it enters the catalog.
+Keep a recognizable silhouette across the full artwork, single-color drawing and small icon.
 
-The system is infrastructure, not a gallery of unrelated marks. Geometry is the source of truth; color, masks, lockups, and export sizes are applications of that source.
+Store approved source files in `brand/artwork/<slug>/` and set `artwork` to true in the catalog.
+The [production guide](../.agents/skills/design-logo/references/production.md) defines the inputs.
+These projects use wordless layouts, including the horizontal and stacked formats.
 
-## Construction
+## Grid alphabet
 
-Every canonical Rune uses the same contract:
+The remaining construction, palette and typography rules describe the grid alphabet and the Runes website.
+They do not constrain original artwork.
+Each grid character uses the same contract:
 
 - 64×64 view box
 - 7×7 binary grid

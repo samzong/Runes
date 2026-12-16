@@ -1,6 +1,6 @@
 ---
 name: apply-rune-brand
-description: Apply an existing Runes identity to a real software project by auditing its actual brand surfaces, selecting canonical generated assets and theme tokens, integrating them without redrawing the Rune, and visually verifying the result. Use when branding or refreshing a repository, website, desktop app, documentation set, social profile, or presentation that already has a Rune; use add-rune when no approved identity exists.
+description: Apply an existing Runes identity to a real software project by auditing its actual brand surfaces, selecting canonical generated assets and theme tokens, integrating them without redrawing the Rune, and visually verifying the result. Use when branding or refreshing a repository, website, desktop app, documentation set, social profile, or presentation that already has a Rune; use design-logo when no approved identity exists.
 ---
 
 # Apply a Rune Brand
@@ -11,7 +11,7 @@ Carry one approved Rune into a product without turning the downstream repository
 
 Read the target repository instructions, current product surfaces, and existing asset conventions before proposing changes. Locate the canonical Runes repository and read `brand/runes.json`, `brand/tokens.json`, `brand/theme.css`, `docs/BRAND.md`, and `docs/PLATFORMS.md`.
 
-Confirm that the target project has an entry in `brand/runes.json`. If it does not, use `$add-rune`; do not invent a local mark, color, tagline, or rationale inside the target repository.
+Confirm that the target project has an entry in `brand/runes.json`. If it does not, use `$design-logo` for original work or `$add-rune` for an explicit grid design; do not invent a local mark, color, tagline, or rationale inside the target repository.
 
 Use assets only after `pnpm assets:check` passes in the Runes repository. When consuming a published archive instead, verify its SHA-256 against `public/downloads/manifest.json`. Report the Runes commit or manifest version used.
 
@@ -42,13 +42,16 @@ Never:
 - replace an established product design system when only a brand surface is requested;
 - use the project accent as the only carrier of status or meaning.
 
-Use `logo/horizontal.svg` where the project name must be read and its Paper or white field is controlled. Use a field-backed asset on uncontrolled light-and-dark surfaces. Select `logo/mark.svg` or `logo/mark-inverse.svg` for monochrome contexts, and reserve `logo/mark-duotone.svg` for a larger mark on a controlled light field. Repeated decorative marks use empty alternative text; the primary identity uses the project name.
+For artwork entries, follow the artwork section of the surface guide. Keep the project name separate from the symbol.
+Skip the grid palette and wordmark rules below.
+
+For grid entries, use `logo/horizontal.svg` where the project name must be read and its Paper or white field is controlled. Use a field-backed asset on uncontrolled light-and-dark surfaces. Select `logo/mark.svg` or `logo/mark-inverse.svg` for monochrome contexts, and reserve `logo/mark-duotone.svg` for a larger mark on a controlled light field. Repeated decorative marks use empty alternative text; the primary identity uses the project name.
 
 For a frontend, integrate `brand/theme.css` through the existing token layer instead of copying isolated hex values throughout the codebase. Set `--runes-field` to the identity's accent token and use Acid as the signal color, except an Acid field uses Blue as its signal. Preserve the product's semantic success, warning, error, focus, and accessibility colors.
 
 ## Verify the applied brand
 
-Compare every vendored asset hash with its canonical source. Render the exact changed surfaces, not just the raw files. Use `browser-cdp` for web, documentation, and browser-preview work, and inspect native assets in their target runtime when available.
+Compare every vendored asset hash with its canonical source. Render the exact changed surfaces, not just the raw files. Use the available browser for web, documentation, and browser-preview work, and inspect native assets in their target runtime when available.
 
 Verify:
 

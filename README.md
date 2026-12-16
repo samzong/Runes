@@ -2,15 +2,31 @@
 
 ![Runes](public/og.svg)
 
-Runes is an open-source personal identity system for software projects. A single 7×7 orthogonal character becomes a complete, deterministic asset family for social profiles, desktop apps, menu bars, Windows, the web, and presentations.
+Runes turns a project brief into a wordless logo and platform assets. The catalog supports original artwork and the existing 7×7 alphabet.
 
-The repository currently contains one system identity and 41 project identities. Every Rune has its own source geometry, accent role, tagline, project link, and design rationale.
+## Design a logo
+
+Open this repository in an agent with image generation and ask for a logo for your project.
+The [design-logo skill](.agents/skills/design-logo/SKILL.md) reads the project, explores different ideas and presents one finished proposal.
+Only approved work enters the catalog.
+
+To reproduce a proof from the approved Recall sources, run these commands:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm logo brand/artwork/recall
+```
+
+On a Mac with Icon Composer, append `--native` for default, dark and tinted previews.
+Open `.local/logos/recall/preview.png` and `.local/logos/recall/recall.zip`.
+This command builds one project without changing the catalog.
+See the [source formats](.agents/skills/design-logo/references/production.md) for a new design.
 
 ## What it generates
 
 Each identity produces:
 
-- Canonical mono, inverse, duotone, horizontal, stacked, and field-backed SVG logos
+- One-color, inverse, color and field-backed SVG logos in several proportions
 - 1024 social avatar, 1200×630 Open Graph image, and 1500×500 X header
 - Apple 1024 app source, Dock PNG, menu bar template assets, iconset, and cross-platform generated ICNS
 - Windows ICO containing 16, 24, 32, 48, and 256 pixel images
@@ -18,7 +34,7 @@ Each identity produces:
 - 1920×1080 presentation title slide
 - Per-identity manifest and repository-wide SHA-256 checksums
 
-The public catalog keeps the lightweight SVG set in Git. Full platform packs are generated locally and published through the website download center.
+The public catalog includes SVG files, selected previews and downloadable ZIP files. The build also writes unpacked assets to `artifacts/`.
 
 ## Run locally
 
@@ -50,17 +66,18 @@ pnpm deploy
 ## Repository map
 
 ```text
-brand/runes.json      Identity geometry, metadata, color role, and rationale
+brand/runes.json      Catalog entries and grid geometry
+brand/artwork/        Approved vector and image sources by project
 brand/tokens.json     Canonical color, geometry, and typography tokens
 brand/theme.css       Reusable website theme contract
 scripts/generate.mjs  Deterministic SVG and platform-asset generator
 scripts/check.mjs     Geometry, export, raster, and checksum verification
-public/generated/     Reviewable SVG catalog used by the website
+public/generated/     Website previews and vector downloads
 artifacts/            Reproducible full export packs, intentionally ignored
 docs/                 Brand and platform rules
 ```
 
-## Add a Rune
+## Add a grid Rune
 
 Use the repository skill [`$add-rune`](.agents/skills/add-rune/SKILL.md). It turns the process into a deliberate production loop:
 
@@ -80,7 +97,7 @@ The catalog includes public, non-fork repositories with independent product or t
 
 Install or link the repository skill [`$apply-rune-brand`](.agents/skills/apply-rune-brand/SKILL.md) into the agent host, then invoke it from the consumer project. It audits the surfaces that project actually ships, maps each one to a canonical generated asset, integrates the smallest useful asset set, and requires visual plus repository-level verification.
 
-Creation and application stay separate: `$add-rune` owns canonical identity decisions in Runes, while `$apply-rune-brand` owns downstream placement without redrawing or forking the logo. A CLI or SDK repository may need only a README lockup and GitHub social image; a desktop app or website uses its platform-specific pack and theme contract.
+Use `$design-logo` for original artwork and `$add-rune` for a grid character. Use `$apply-rune-brand` to place an approved design without redrawing it. A CLI or SDK repository may need only a README lockup and GitHub social image; a desktop app or website uses its platform-specific pack and theme contract.
 
 Read [Brand system](docs/BRAND.md), [Platform contracts](docs/PLATFORMS.md), and [Contributing](CONTRIBUTING.md) before proposing a new identity or output format.
 

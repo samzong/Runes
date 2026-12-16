@@ -4,6 +4,9 @@ import { ArrowDownToLine, GitFork } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import data from "@/brand/runes.json";
 
+declare const __ASSET_COUNTS__: Record<string, number>;
+declare const __ARTWORK__: Record<string, { art: boolean; color: boolean } | undefined>;
+
 const identities = [data.master, ...data.projects];
 const categories = [
   ["all", "All"],
@@ -13,14 +16,14 @@ const categories = [
   ["dev", "Developer"],
   ["infra", "Infrastructure"],
 ] as const;
-const variants = [
-  ["mark.svg", "Mono"],
-  ["mark-duotone.svg", "Duotone"],
-  ["badge.svg", "Field"],
-  ["app-icon.svg", "App"],
-  ["menubar.svg", "Menu bar"],
-] as const;
-const sizes = [16, 32, 64, 128] as const;
+const sizes = ["Fit", 16, 32, 64, 128] as const;
+
+function featuredMark(slug: string) {
+  const artwork = __ARTWORK__[slug];
+  if (artwork?.art) return "art.png";
+  return artwork && !artwork.color ? "mark.svg" : "mark-duotone.svg";
+}
+
 const downloadGroups = [
   ["logo", "Logo suite", "Mono · inverse · duotone · lockups"],
   ["social", "Social", "Avatar · Open Graph · X header"],
@@ -29,11 +32,10 @@ const downloadGroups = [
   ["web", "Web", "SVG · favicon · touch · PWA"],
   ["presentation", "Presentation", "1920×1080 title artwork"],
 ] as const;
-const artifactCount = identities.length * 38 + 1;
+const artifactCount = Object.values(__ASSET_COUNTS__).reduce((total, count) => total + count, 0);
 
 export default function App() {
   const [selectedSlug, setSelectedSlug] = useState("runes");
-  const [variant, setVariant] = useState<(typeof variants)[number][0]>("badge.svg");
   const [filter, setFilter] = useState<(typeof categories)[number][0]>("all");
   const [size, setSize] = useState<(typeof sizes)[number]>(64);
   const selected = identities.find((identity) => identity.slug === selectedSlug) ?? data.master;
@@ -41,8 +43,32 @@ export default function App() {
     () => identities.filter((identity) => filter === "all" || identity.category === filter),
     [filter],
   );
-  const asset = `/generated/${selected.slug}/${variant}`;
-  const variantLabel = variants.find(([value]) => value === variant)?.[1] ?? "SVG";
+  const artwork = __ARTWORK__[selected.slug];
+  const base = `/generated/${selected.slug}`;
+  const variants = [
+    ["art.png", "Art"],
+    ["mark.svg", "Mono", "micro.svg"],
+    ["mark-duotone.svg", artwork ? "Color" : "Duotone"],
+    ["badge.svg", "Field", "favicon.svg"],
+    [artwork ? "app-icon.png" : "app-icon.svg", "App", "favicon.svg"],
+    ["menubar.svg", "Menu bar"],
+  ] as const;
+  const options = variants.filter(([file]) => {
+    if (file === "art.png") return artwork?.art;
+    if (file === "mark-duotone.svg" && artwork) return artwork.color;
+    return true;
+  });
+  const [variant, setVariant] = useState<(typeof variants)[number][0]>("badge.svg");
+  const [file, variantLabel, small] = options.find(([value]) => value === variant) ?? options[0];
+  const asset = `${base}/${artwork && size !== "Fit" && size <= 32 && small ? small : file}`;
+  const format = asset.endsWith(".png") ? "PNG" : "SVG";
+  const pixels = size === "Fit" ? undefined : size;
+  function selectProject(slug: string) {
+    setSelectedSlug(slug);
+    if (!artwork && !__ARTWORK__[slug]) return;
+    setVariant(__ARTWORK__[slug] ? featuredMark(slug) : "badge.svg");
+    setSize(__ARTWORK__[slug] ? "Fit" : 64);
+  }
   const downloadPackage = (group: string) =>
     `/downloads/${selected.slug}/${selected.slug}-${group}.zip`;
 
@@ -63,26 +89,26 @@ export default function App() {
       <section className="workbench" id="top">
         <div className="workbench-copy">
           <span className="eyebrow">ONE AUTHOR / {data.projects.length} PROJECTS / EVERY SURFACE</span>
-          <h1>One alphabet.<br />Every surface.</h1>
+          <h1>One identity.<br />Every surface.</h1>
           <p>
-            Runes turns a 7×7 project character into social avatars, transparent marks, app icons,
-            menu bar templates, favicons, Windows resources, presentation covers, and website themes.
+            Runes turns a grid design or custom artwork into social avatars, transparent marks, app icons,
+            menu bar templates, favicons, Windows resources, and presentation covers.
           </p>
           <div className="system-stats" aria-label="System statistics">
             <span><strong>{identities.length}</strong> identities</span>
             <span><strong>{artifactCount.toLocaleString("en-US")}</strong> generated artifacts</span>
-            <span><strong>7×7</strong> source grid</span>
+            <span><strong>{downloadGroups.length}</strong> platform packs</span>
           </div>
         </div>
 
         <div className="specimen-panel">
           <div className="panel-label"><span>LIVE SPECIMEN</span><span>{selected.name}</span></div>
-          <div className={`specimen-stage variant-${variant.replace(".svg", "")}`}>
-            <img src={asset} alt={`${selected.name} ${variant.replace(".svg", "")} preview`} width={size} height={size} />
+          <div className={`specimen-stage variant-${file.split(".")[0]}`} data-artwork={artwork ? "" : undefined}>
+            <img src={asset} alt={`${selected.name} ${variantLabel} preview`} className={pixels ? undefined : "fit"} width={pixels} height={pixels} />
           </div>
           <div className="control-group" aria-label="Logo variant">
-            {variants.map(([value, label]) => (
-              <Button key={value} variant={variant === value ? "default" : "outline"} size="lg" aria-pressed={variant === value} onClick={() => setVariant(value)}>
+            {options.map(([value, label]) => (
+              <Button key={value} variant={file === value ? "default" : "outline"} size="lg" aria-pressed={file === value} onClick={() => setVariant(value)}>
                 {label}
               </Button>
             ))}
@@ -92,12 +118,12 @@ export default function App() {
             <div className="control-group" aria-label="Preview size">
               {sizes.map((value) => (
                 <Button key={value} variant={size === value ? "default" : "ghost"} size="sm" aria-pressed={size === value} onClick={() => setSize(value)}>
-                  {value}px
+                  {value === "Fit" ? value : `${value}px`}
                 </Button>
               ))}
             </div>
             <a className="download-link" href={asset} download>
-              <ArrowDownToLine aria-hidden="true" /> SVG
+              <ArrowDownToLine aria-hidden="true" /> {format}
             </a>
           </div>
         </div>
@@ -106,23 +132,23 @@ export default function App() {
       <section className="surface-strip" aria-label={`${selected.name} platform previews`}>
         <article className="surface social-surface">
           <span>GITHUB / X</span>
-          <div className="avatar-mask"><img src={`/generated/${selected.slug}/social-avatar.svg`} alt="" width={1024} height={1024} /></div>
+          <div className="avatar-mask"><img src={`${base}/${artwork ? "avatar.png" : "social-avatar.svg"}`} alt="" width={1024} height={1024} /></div>
         </article>
         <article className="surface dock-surface">
           <span>DOCK / IOS</span>
-          <div className="app-mask"><img src={`/generated/${selected.slug}/app-icon.svg`} alt="" width={1024} height={1024} /></div>
+          <div className="app-mask"><img src={`${base}/${artwork ? "app-icon.png" : "app-icon.svg"}`} alt="" width={1024} height={1024} /></div>
         </article>
         <article className="surface menu-surface">
           <span>MACOS MENU BAR</span>
-          <div className="fake-menubar"><i /><i /><i /><img src={`/generated/${selected.slug}/menubar.svg`} alt="" width={16} height={16} /></div>
+          <div className="fake-menubar"><i /><i /><i /><img src={`${base}/menubar.svg`} alt="" width={16} height={16} /></div>
         </article>
         <article className="surface browser-surface">
           <span>BROWSER</span>
-          <div className="fake-browser"><img src={`/generated/${selected.slug}/app-icon.svg`} alt="" width={18} height={18} /><b>runes.dev</b></div>
+          <div className="fake-browser"><img src={`${base}/${artwork ? "favicon.svg" : "app-icon.svg"}`} alt="" width={18} height={18} /><b>runes.dev</b></div>
         </article>
         <article className="surface deck-surface">
-          <span>PRESENTATION</span>
-          <img src={`/generated/${selected.slug}/title-slide.svg`} alt="" width={1920} height={1080} />
+          <span className="text-white">PRESENTATION</span>
+          <img src={`${base}/${artwork ? "title-slide.png" : "title-slide.svg"}`} alt="" width={1920} height={1080} />
         </article>
       </section>
 
@@ -134,21 +160,21 @@ export default function App() {
           </div>
           <p>
             Download one working file, a platform-specific pack, the complete identity, or the
-            entire Runes family. Every archive is generated from the same 7×7 source.
+            entire Runes family.
           </p>
         </div>
         <div className="download-primary">
           <a className="download-action current" href={asset} download>
-            <span>CURRENT SVG</span>
+            <span>CURRENT {format}</span>
             <ArrowDownToLine aria-hidden="true" />
             <strong>{selected.name} / {variantLabel}</strong>
-            <small>Editable vector · transparent where applicable</small>
+            <small>{format === "PNG" ? file === "art.png" ? "Transparent artwork" : "1024 × 1024 app icon" : "Editable vector · transparent where applicable"}</small>
           </a>
           <a className="download-action complete" href={downloadPackage("complete")} download>
             <span>THIS RUNE</span>
             <ArrowDownToLine aria-hidden="true" />
             <strong>{selected.name} complete pack</strong>
-            <small>38 assets · SVG · PNG · ICO · ICNS</small>
+            <small>{__ASSET_COUNTS__[selected.slug]} assets · SVG · PNG · ICO · ICNS</small>
           </a>
           <a className="download-action family" href="/downloads/runes-complete.zip" download>
             <span>THE WHOLE FAMILY</span>
@@ -162,7 +188,7 @@ export default function App() {
             <a key={group} className="download-platform" href={downloadPackage(group)} download>
               <span>{label}</span>
               <ArrowDownToLine aria-hidden="true" />
-              <small>{detail}</small>
+              <small>{artwork && group === "logo" ? "Mono · inverse · color · small sizes" : detail}</small>
             </a>
           ))}
         </div>
@@ -172,9 +198,9 @@ export default function App() {
         <div className="section-heading">
           <div>
             <span className="eyebrow dark">THE PERSONAL ALPHABET</span>
-            <h2>{identities.length} identities.<br />One construction.</h2>
+            <h2>{identities.length} identities.<br />One collection.</h2>
           </div>
-          <p>Select any Rune to inspect it across real product surfaces. Color is an application layer; the canonical identity remains black or white.</p>
+          <p>Select a project to see its logo at different sizes and on different surfaces.</p>
         </div>
         <div className="filter-row" aria-label="Filter identities">
           {categories.map(([value, label]) => (
@@ -193,9 +219,9 @@ export default function App() {
         </article>
         <div className="rune-grid">
           {filtered.map((identity, index) => (
-            <button className={`rune-card ${selected.slug === identity.slug ? "selected" : ""}`} key={identity.slug} type="button" onClick={() => setSelectedSlug(identity.slug)}>
+            <button className={`rune-card ${selected.slug === identity.slug ? "selected" : ""}`} key={identity.slug} type="button" data-artwork={__ARTWORK__[identity.slug] ? "" : undefined} onClick={() => selectProject(identity.slug)}>
               <span>{String(index + 1).padStart(2, "0")}</span>
-              <img src={`/generated/${identity.slug}/mark-duotone.svg`} alt={`${identity.name} Rune`} width={64} height={64} />
+              <img src={`/generated/${identity.slug}/${featuredMark(identity.slug)}`} alt={`${identity.name} Rune`} loading="lazy" width={64} height={64} />
               <div><strong>{identity.name}</strong><small>{identity.tagline}</small></div>
             </button>
           ))}
@@ -214,7 +240,7 @@ export default function App() {
             ["Menu bar", "16px + 32px @2x template PNG · SVG", "Black plus alpha only, ready for NSImage template rendering."],
             ["Windows", "ICO with 16 · 24 · 32 · 48 · 256", "Exact target sizes reduce shell and taskbar resampling."],
             ["Web", "SVG · 16/32 favicon · 180 touch · 192/512 PWA", "Transparent and field-backed variants are both included."],
-            ["Presentation", "1920×1080 title slide · vector lockups", "A branded field, outlined wordmark, and export-safe composition."],
+            ["Presentation", "1920×1080 title artwork", "A cover that leaves the speaker, date, and event details to the deck."],
           ].map(([title, output, note], index) => (
             <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><strong>{output}</strong><p>{note}</p></article>
           ))}
