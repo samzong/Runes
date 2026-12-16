@@ -55,14 +55,31 @@ assert(manifestEntities.length === entities.length, "Manifest identity count doe
 for (const entity of entities) {
   const directory = join(webRoot, entity.slug);
   const names = (await readdir(directory)).sort();
-  assert(JSON.stringify(names) === JSON.stringify(expectedSvg), `${entity.slug} public SVG contract differs`);
-  for (const name of names) {
+  const vectors = entity.artwork
+    ? expectedSvg.concat(["micro.svg", "favicon.svg"]).sort()
+    : expectedSvg;
+  const expected = entity.artwork ? [...vectors, "avatar.png", "title-slide.png"].sort() : vectors;
+  const declared = manifestEntities.find(item => item.slug === entity.slug);
+  assert(JSON.stringify(declared?.files.public.toSorted()) === JSON.stringify(expected), entity.slug + " manifest differs");
+  assert(JSON.stringify(names) === JSON.stringify(expected), `${entity.slug} public SVG contract differs`);
+  for (const name of vectors) {
     const source = await readFile(join(directory, name), "utf8");
     assert(source.startsWith("<svg"), `${entity.slug}/${name} is not an SVG`);
     assert(!source.includes("<text"), `${entity.slug}/${name} contains a font-dependent text node`);
     assert(!source.includes("undefined"), `${entity.slug}/${name} contains an unresolved value`);
   }
 
+  if (entity.artwork) {
+    const project = join(artifactsRoot, entity.slug);
+    await assertRaster(join(directory, "avatar.png"), 500, 500);
+    await assertRaster(join(directory, "title-slide.png"), 1920, 1080);
+    await assertRaster(join(project, "social", "x.png"), 400, 400);
+    await assertRaster(join(project, "social", "repository.png"), 1280, 640);
+    for (const size of [16, 32]) {
+      const pixels = await sharp(join(project, "web", "favicon-" + size + ".png")).stats();
+      assert(pixels.channels.some(c => c.max - c.min > 100), entity.slug + " has a blank or low-contrast favicon at " + size);
+    }
+  }
   await assertRaster(join(artifactsRoot, entity.slug, "social", "avatar-1024.png"), 1024, 1024);
   await assertRaster(join(artifactsRoot, entity.slug, "social", "open-graph-1200x630.png"), 1200, 630);
   await assertRaster(join(artifactsRoot, entity.slug, "presentation", "title-slide-1920x1080.png"), 1920, 1080);
@@ -121,4 +138,4 @@ assert(
   "Family download file count differs",
 );
 
-process.stdout.write(`${JSON.stringify({ identities: entities.length, publicSvg: entities.length * expectedSvg.length, artifacts: artifactFiles.length, downloadPackages: entities.length * expectedPackages.length + 1, fontDependentTextNodes: 0 }, null, 2)}\n`);
+process.stdout.write(`${JSON.stringify({ identities: entities.length, publicSvg: manifestEntities.reduce((count, entity) => count + entity.files.public.filter(name => name.endsWith(".svg")).length, 0), artifacts: artifactFiles.length, downloadPackages: entities.length * expectedPackages.length + 1, fontDependentTextNodes: 0 }, null, 2)}\n`);

@@ -2,6 +2,18 @@
 
 Choose assets by the surface the product actually ships. The complete pack is a source bundle, not a requirement to vendor every file.
 
+## Artwork entries
+
+For entries with `artwork: true`, preserve the wordless design and its own colors.
+Use `logo/mark.svg` on light fields and `logo/mark-inverse.svg` on dark fields.
+Use `logo/micro.svg` or `web/favicon.svg` at small sizes.
+The file `logo/mark-duotone.svg` contains the color vector. The name preserves the existing download path.
+If the pack contains `logo/art.png`, use it for the transparent material edition.
+Use `social/github.png`, `social/x.png` and `social/repository.png` for the corresponding profiles and repository preview.
+Use `apple/AppIcon.icon` for Icon Composer. The layout files do not contain type.
+
+## Grid entries
+
 | Product surface | Canonical source | Application rule |
 | --- | --- | --- |
 | README or documentation header | `logo/horizontal.svg`, `logo/badge.svg`, or `social/open-graph-1200x630.png` | Use the horizontal lockup only on a controlled Paper or white field; use a field-backed asset when the renderer switches between light and dark themes. Do not replace useful status or package badges. |

@@ -1,9 +1,11 @@
 ---
 name: add-rune
-description: Add or revise one project identity in the Runes repository, from project discovery and 7x7 Tool Rune exploration through deterministic platform assets, download packs, and visual review. Use when a project needs a new Runes logo or an existing Rune needs deliberate redesign.
+description: Add or revise an explicit 7x7 grid character in the Runes alphabet. For general logo or app icon requests, use design-logo.
 ---
 
 # Add a Rune
+
+If the owner asks for an original logo, use `$design-logo`. Do not convert approved artwork to cells.
 
 Create one durable member of the Runes family without bypassing visual approval or editing generated assets by hand.
 
@@ -36,7 +38,7 @@ Each candidate must:
 - place every signal coordinate on a filled cell;
 - explain how its geometry expresses the project action.
 
-Inspect the rendered comparison with `browser-cdp`. The owner chooses the geometry and reviews the tagline and rationale. Do not write a candidate into `brand/runes.json` before that choice.
+Inspect the rendered comparison in a browser. The owner chooses the geometry and reviews the tagline and rationale. Do not write a candidate into `brand/runes.json` before that choice.
 
 ## Add the selected identity
 

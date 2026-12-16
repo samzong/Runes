@@ -1,38 +1,15 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
-import { dirname, join, relative, sep } from "node:path";
+import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { zipSync } from "fflate";
+import { archive, archivePath, files } from "./archive.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const artifactsRoot = join(root, "artifacts");
 const downloadsRoot = join(root, "public", "downloads");
 const data = JSON.parse(await readFile(join(root, "brand", "runes.json"), "utf8"));
 const entities = [data.master, ...data.projects];
-const fixedTime = new Date("2000-01-01T00:00:00.000Z");
 const groups = ["logo", "social", "apple", "windows", "web", "presentation"];
-
-function archivePath(from, to) {
-  return relative(from, to).split(sep).join("/");
-}
-
-async function files(directory) {
-  const output = [];
-  for (const entry of await readdir(directory, { withFileTypes: true })) {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) output.push(...(await files(path)));
-    else output.push(path);
-  }
-  return output.sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
-}
-
-async function archive(entries) {
-  const input = {};
-  for (const [name, source] of entries) {
-    input[name] = [await readFile(source), { mtime: fixedTime }];
-  }
-  return zipSync(input, { level: 9, mtime: fixedTime });
-}
 
 async function writePackage(directory, filename, entries) {
   const output = await archive(entries);

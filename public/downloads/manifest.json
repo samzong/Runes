@@ -3,9 +3,9 @@
   "version": 1,
   "family": {
     "path": "/downloads/runes-complete.zip",
-    "bytes": 2952517,
-    "files": 1636,
-    "sha256": "2836a901c1ce0194f876f35b43a14ca5d11e6f464d36db87e4c213a7728adc6c"
+    "bytes": 16711229,
+    "files": 1645,
+    "sha256": "6783c4c98c979861fb7ca1c133176c65972583300af1f35af311e9571473dacc"
   },
   "identities": [
     {
@@ -60,45 +60,45 @@
       "packages": {
         "complete": {
           "path": "/downloads/recall/recall-complete.zip",
-          "bytes": 70156,
-          "files": 38,
-          "sha256": "d37d88eca6101e9199be15b7ce585809e4f404d443a0b6c9cfe141ba19c204a6"
+          "bytes": 13828254,
+          "files": 47,
+          "sha256": "5fa354b8430161d8c4962fb43ae562b1c8f9eade7e9cf3c6b3384dbdda9fcb15"
         },
         "logo": {
           "path": "/downloads/recall/recall-logo.zip",
-          "bytes": 4450,
-          "files": 6,
-          "sha256": "605789a125f373cf8c06f647222c0ec42e1ca97085be6ae761a4dde503d247a2"
+          "bytes": 1002552,
+          "files": 8,
+          "sha256": "eb7815f896ee6b0e63907a80035a1abdb5d493236cba63fb9b529625ece372bc"
         },
         "social": {
           "path": "/downloads/recall/recall-social.zip",
-          "bytes": 21312,
-          "files": 3,
-          "sha256": "34f38c9cfd7ac9c9cdadab8c686f58857a293acbcdb75cd9de623d4fcdfec0bc"
+          "bytes": 2975696,
+          "files": 6,
+          "sha256": "3e7277c44d94195d9a7132853b29410e0686238cbe467a7b18b499d1fe7c2ced"
         },
         "apple": {
           "path": "/downloads/recall/recall-apple.zip",
-          "bytes": 17300,
-          "files": 15,
-          "sha256": "5ffe3ae52607d24d503deaccf78446bd69734b858891a55569ef196339401601"
+          "bytes": 4592996,
+          "files": 18,
+          "sha256": "087d18358fba43b56408ef584657279b7352ea657ad13c07e6c656b76a738407"
         },
         "windows": {
           "path": "/downloads/recall/recall-windows.zip",
-          "bytes": 4078,
+          "bytes": 127335,
           "files": 6,
-          "sha256": "7bb75136572aad7901aef22a35e2dfc57aa1fddf72cc14a94bdfc18385fd93ad"
+          "sha256": "1edd32eddb310894f24332e7df4c5b6b9efe0a1e38843d1516825a84b5bb7d30"
         },
         "web": {
           "path": "/downloads/recall/recall-web.zip",
-          "bytes": 3960,
+          "bytes": 268411,
           "files": 7,
-          "sha256": "0c7558d085792550631402829c59ab5240ffa5a9b0691e4fc3cc2047c6bb3470"
+          "sha256": "728b01a79ee4fc2867fdaceb025046ef244abd7a16a57d86f4b96e4a32008bc2"
         },
         "presentation": {
           "path": "/downloads/recall/recall-presentation.zip",
-          "bytes": 19166,
-          "files": 1,
-          "sha256": "e093ca64757260cb7504606c973d30df4cfe819c5486188a67b05e6bf7273f42"
+          "bytes": 4861374,
+          "files": 2,
+          "sha256": "4fb877847c8045c69ead7b7503adaa849230de2daaa2ef3718572c880b2d4eb3"
         }
       }
     },

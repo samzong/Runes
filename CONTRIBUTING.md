@@ -5,7 +5,7 @@ Runes welcomes new identities, platform outputs, and improvements to the generat
 Before opening a pull request:
 
 1. Explain the project behavior the Rune represents.
-2. Keep the character inside the 7×7 construction contract.
+2. Follow the [artwork or grid contract](docs/BRAND.md) for the selected identity.
 3. Write a concrete design rationale.
 4. Verify the mark at 16, 32, 64, and 128 pixels.
 5. Run `pnpm check`.

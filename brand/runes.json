@@ -43,27 +43,9 @@
       "category": "core",
       "source": "https://github.com/samzong/Recall",
       "tagline": "Switch agents. Keep the memory.",
-      "rationale": "Two offset windows share an internal chamber, turning re-entry into structure without using a back arrow or database cylinder.",
-      "grid": [
-        "1111100",
-        "1000100",
-        "1011110",
-        "1010010",
-        "1010111",
-        "1000001",
-        "1111111"
-      ],
+      "rationale": "Three fading arcs trace the path of a ring. Each arc preserves an earlier moment, just as Recall brings past sessions back into view.",
       "accent": "blue",
-      "signal": [
-        [
-          2,
-          2
-        ],
-        [
-          3,
-          2
-        ]
-      ]
+      "artwork": true
     },
     {
       "slug": "rx",
