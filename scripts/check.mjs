@@ -59,6 +59,7 @@ for (const entity of entities) {
     ? expectedSvg.concat(["micro.svg", "favicon.svg"]).sort()
     : expectedSvg;
   const art = entity.artwork && await readdir(join(root, "brand", "artwork", entity.slug));
+  if (art && art.includes("mark-32.svg")) vectors.push("mark-32.svg", "favicon-32.svg");
   const expected = entity.artwork ? [...vectors, ...(art.includes("art.png") ? ["art.png"] : []), "app-icon.png", "avatar.png", "title-slide.png"].sort() : vectors;
   const declared = manifestEntities.find(item => item.slug === entity.slug);
   assert(JSON.stringify(declared?.files.public.toSorted()) === JSON.stringify(expected), entity.slug + " manifest differs");

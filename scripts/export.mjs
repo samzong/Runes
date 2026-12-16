@@ -26,10 +26,12 @@ export async function exportProject(project, publicDir, artifactDir, sources, ar
   for (const [name, source] of Object.entries(sources)) await writeSvg(publicDir, name, source);
   const logoFiles = ["mark.svg", "mark-inverse.svg", "mark-duotone.svg", "badge.svg", "horizontal.svg", "stacked.svg"];
   if (artwork) logoFiles.push("micro.svg");
+  if (sources["mark-32.svg"]) logoFiles.push("mark-32.svg");
   for (const name of logoFiles) await writeSvg(logoDir, name, sources[name]);
   const favicon = sources["favicon.svg"] ?? sources["app-icon.svg"];
   const app = artwork?.square ?? sources["app-icon.svg"];
-  const icon = size => size <= 32 ? favicon : app;
+  const favicon32 = sources["favicon-32.svg"] ?? favicon;
+  const icon = size => size <= 16 ? favicon : size <= 32 ? favicon32 : app;
 
   await Promise.all([
     render(artwork?.square ?? sources["social-avatar.svg"], join(socialDir, "avatar-1024.png"), 1024),
@@ -39,14 +41,15 @@ export async function exportProject(project, publicDir, artifactDir, sources, ar
     render(app, join(appleDir, "dock-icon-1024.png"), 1024),
     render(artwork?.slide ?? sources["title-slide.svg"], join(presentationDir, "title-slide-1920x1080.png"), 1920, 1080),
     render(sources["menubar.svg"], join(menuDir, `${project.name}Template.png`), 16),
-    render(sources["menubar.svg"], join(menuDir, `${project.name}Template@2x.png`), 32),
+    render(sources["mark-32.svg"] ?? sources["menubar.svg"], join(menuDir, `${project.name}Template@2x.png`), 32),
     render(app, join(webDir, "apple-touch-icon-180.png"), 180),
     render(app, join(webDir, "pwa-192.png"), 192),
     render(app, join(webDir, "pwa-512.png"), 512),
     render(favicon, join(webDir, "favicon-16.png"), 16),
-    render(favicon, join(webDir, "favicon-32.png"), 32),
+    render(favicon32, join(webDir, "favicon-32.png"), 32),
   ]);
   await writeSvg(webDir, "favicon.svg", favicon);
+  if (sources["favicon-32.svg"]) await writeSvg(webDir, "favicon-32.svg", favicon32);
   await writeSvg(webDir, "favicon-transparent.svg", sources["micro.svg"] ?? sources["mark.svg"]);
 
   const art = artwork?.files["logo/art.png"];
@@ -110,7 +113,7 @@ export async function exportProject(project, publicDir, artifactDir, sources, ar
     category: project.category,
     accent: project.accent,
     source: project.source,
-    artwork: artwork ? { art: Boolean(art), color: artwork.hasColor } : undefined,
+    artwork: artwork ? { art: Boolean(art), color: artwork.hasColor, ...(sources["mark-32.svg"] && { mark32: true }) } : undefined,
     files: { public: artwork ? [...Object.keys(sources), ...(art ? ["art.png"] : []), "app-icon.png", "avatar.png", "title-slide.png"] : Object.keys(sources), icns: "macos", windows: windowsSizes },
   };
 }

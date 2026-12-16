@@ -88,12 +88,14 @@ export async function loadArtwork(dir) {
   const lightField = (await dark.greyscale().raw().toBuffer())[0] > 145;
   const mark = (await readFile(join(dir, "mark.svg"), "utf8")).trim();
   const micro = (await read("micro.svg"))?.toString().trim() ?? mark;
+  const mark32 = (await read("mark-32.svg"))?.toString().trim();
   const inverse = recolor(mark, white);
   const vector = (await read("color.svg"))?.toString().trim();
   const color = vector ?? (lightField ? mark : inverse);
-  const small = recolor(micro, lightField ? "#000000" : white);
+  const smallInk = lightField ? "#000000" : white;
+  const small = recolor(micro, smallInk);
   const art = await read("art.png");
-  for (const [key, svg] of Object.entries({ mark, micro, color })) {
+  for (const [key, svg] of Object.entries({ mark, micro, color, ...(mark32 && { "mark-32": mark32 }) })) {
     if (!svg.startsWith("<svg ") || /<(?!\/?(?:svg|path|defs|linearGradient|radialGradient|stop|g)\b)|\b(?:style|href|on\w+)\s*=|url\((?!#)/i.test(svg)) {
       throw new Error(`${key}.svg requires self-contained paths and local gradients.`);
     }
@@ -136,7 +138,11 @@ export async function loadArtwork(dir) {
     "badge.svg": badge,
     "app-icon.svg": badge,
     "social-avatar.svg": badge,
-    "favicon.svg": frame(small, field, 64, 64, 0.88),
+    "favicon.svg": viewBox(micro) === "0 0 16 16" ? frame(small, field, 16, 16, 1) : frame(small, field, 64, 64, 0.88),
+    ...(mark32 && {
+      "mark-32.svg": recolor(mark32, "#000000"),
+      "favicon-32.svg": frame(recolor(mark32, smallInk), field, 32, 32, 1),
+    }),
     "title-slide.svg": frame(color, field, 1920, 1080, 0.67),
     "og.svg": frame(color, field, 1200, 630, 0.67),
     "x-header.svg": frame(color, field, 1500, 500, 0.67),
@@ -155,6 +161,6 @@ export async function loadArtwork(dir) {
   await visible(files["social/x.png"], "X avatar");
   if (art) files["logo/art.png"] = art;
   if (cover) files["presentation/cover.png"] = cover;
-  return { hasColor: Boolean(vector), sources, square, files, slide: await wide(1920, 1080), og: await wide(1200, 630),
+  return { hasColor: Boolean(vector), sources, square, files, slide: await wide(1920, 1080), og: await placement("og.png", 1200, 630, () => wide(1200, 630)),
     header: await placement("header.png", 1500, 500, () => wide(1500, 500)) };
 }

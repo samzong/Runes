@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import data from "@/brand/runes.json";
 
 declare const __ASSET_COUNTS__: Record<string, number>;
-declare const __ARTWORK__: Record<string, { art: boolean; color: boolean } | undefined>;
+declare const __ARTWORK__: Record<string, { art: boolean; color: boolean; mark32?: boolean } | undefined>;
 
 const identities = [data.master, ...data.projects];
 const categories = [
@@ -60,7 +60,12 @@ export default function App() {
   });
   const [variant, setVariant] = useState<(typeof variants)[number][0]>("badge.svg");
   const [file, variantLabel, small] = options.find(([value]) => value === variant) ?? options[0];
-  const asset = `${base}/${artwork && size !== "Fit" && size <= 32 && small ? small : file}`;
+  let preview: string = artwork && size !== "Fit" && size <= 32 && small ? small : file;
+  if (artwork?.mark32 && size === 32) {
+    if (preview === "micro.svg" || preview === "menubar.svg") preview = "mark-32.svg";
+    if (preview === "favicon.svg") preview = "favicon-32.svg";
+  }
+  const asset = `${base}/${preview}`;
   const format = asset.endsWith(".png") ? "PNG" : "SVG";
   const pixels = size === "Fit" ? undefined : size;
   function selectProject(slug: string) {
