@@ -48,8 +48,17 @@ Use the files from a successful run only.
 
 Open the preview. Look at the actual pixels, then view the small sizes at 100%.
 Compare the large mark, reversed ink, square, circular crop, presentation, and the tiny symbol.
+Find the feature you named during selection in each version.
+If it disappears at 16 or 32 pixels, redraw it in `micro.svg` and render those sizes again.
 Inspect the app on default, dark and tinted backgrounds when native previews are available.
 If tint erases highlights, use the contour layer in the Icon Composer document.
+
+If the icon shows different states, name the feature that stays fixed and the detail that changes.
+For example, the headband keeps its shape while the ear pads switch from hollow to solid.
+Inspect each state on its own at the displayed size on light and dark backgrounds.
+Switch between states. Make sure that the changing detail remains clear and the mark stays recognizable.
+A count of changed pixels across the whole image cannot tell you whether that detail survived.
+
 Check the design in context before choosing a background.
 Start with transparent artwork on a light page. On a saturated slide, try the inverse silhouette beside light type.
 Give standalone icons their own field when the crop or system mask needs it.
