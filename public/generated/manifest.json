@@ -38,7 +38,7 @@
       "name": "Recall",
       "category": "core",
       "accent": "blue",
-      "source": "https://github.com/samzong/Recall",
+      "source": "https://github.com/recall-org/Recall",
       "artwork": {
         "art": true,
         "color": true
