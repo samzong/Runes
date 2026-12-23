@@ -41,7 +41,7 @@
       "slug": "recall",
       "name": "Recall",
       "category": "core",
-      "source": "https://github.com/samzong/Recall",
+      "source": "https://github.com/recall-org/Recall",
       "tagline": "Switch agents. Keep the memory.",
       "rationale": "Three fading arcs trace the path of a ring. Each arc preserves an earlier moment, just as Recall brings past sessions back into view.",
       "accent": "blue",
